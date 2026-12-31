@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       NExT ACF Raw Form Output Block
  * Description:       A block that outputs raw ACF field content without escaping, perfect for embedding form codes
- * Version:           0.4.1
+ * Version:           0.4.2
  * Requires at least: 6.1
  * Requires PHP:      7.4
  * Author:            NExT-Season with WordPress Telex

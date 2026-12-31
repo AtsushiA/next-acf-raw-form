@@ -2,7 +2,7 @@
 
 ACFフィールドの内容をエスケープせずにそのまま出力するWordPressブロックプラグインです。MarketoやPardotなどのフォームコードの埋め込みに最適です。
 
-- **バージョン:** 0.4.1
+- **バージョン:** 0.4.2
 - **動作確認済みWordPress:** 6.8
 - **必要WordPress:** 6.1以上
 - **必要PHP:** 7.4以上
@@ -114,6 +114,9 @@ npm run plugin-zip
 ```
 
 ## 変更履歴
+
+### 0.4.2
+- CI: WordPress 最新版を API で取得してテストするよう変更
 
 ### 0.4.1
 - **セキュリティ:** `unfiltered_html` 権限を持たないユーザー（寄稿者など）が作成・最終編集した投稿では、ACF フィールドの値を `wp_kses_post()` でサニタイズして出力するよう修正（Stored XSS 対策）。判定は `next_acf_raw_form_allow_unfiltered_output` フィルターで変更可能
