@@ -1,6 +1,6 @@
 {
 	"name": "next-acf-raw-form",
-	"version": "0.4.0",
+	"version": "0.4.1",
 	"description": "A WordPress block that outputs raw ACF field content without escaping, perfect for embedding form codes",
 	"main": "next-acf-raw-form.php",
 	"scripts": {

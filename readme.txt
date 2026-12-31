@@ -4,7 +4,7 @@
 Contributors:      WordPress Telex
 Tags:              block, acf, advanced custom fields, form, embed
 Tested up to:      6.8
-Stable tag:        0.4.0
+Stable tag:        0.4.1
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,10 @@ This block is designed for simple text fields. For complex field types, you may 
 2. Example of a form being rendered from an ACF field
 
 == Changelog ==
+
+= 0.4.1 =
+* Security: Sanitize the ACF field value with wp_kses_post() when the post author or last editor lacks the unfiltered_html capability (stored XSS fix). Filterable via next_acf_raw_form_allow_unfiltered_output
+* Fix: Do not output non-scalar field values
 
 = 0.4.0 =
 * Fix: Placeholder strategy now only applies inside the_content context; blocks in block templates now render correctly without content disappearing
