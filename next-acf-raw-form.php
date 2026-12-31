@@ -104,6 +104,60 @@ function next_acf_raw_form_restore_placeholder( $content ) {
 }
 
 /**
+ * Decides whether the field value of the given ACF object may be output raw.
+ *
+ * Post meta can be written by every user who can edit the post (for example a
+ * Contributor through the core "Custom Fields" panel), and WordPress applies no
+ * KSES filtering to meta values. Raw output is therefore allowed only when every
+ * user who could have written the value has the `unfiltered_html` capability:
+ * the post author and the last editor for posts, the user for user objects.
+ *
+ * @param int|string $acf_post_id ACF post ID (e.g. 123, 'user_2', 'term_5', 'options').
+ * @param string     $field_name  ACF field name.
+ * @return bool True when raw output is allowed, false when the value must be sanitized.
+ */
+function next_acf_raw_form_can_output_unfiltered( $acf_post_id, $field_name = '' ) {
+	$user_ids = null;
+
+	if ( is_numeric( $acf_post_id ) ) {
+		$post = get_post( (int) $acf_post_id );
+		if ( $post ) {
+			$user_ids = array(
+				(int) $post->post_author,
+				(int) get_post_meta( $post->ID, '_edit_last', true ),
+			);
+		} else {
+			$user_ids = array();
+		}
+	} elseif ( is_string( $acf_post_id ) && preg_match( '/^user_(\d+)$/', $acf_post_id, $matches ) ) {
+		$user_ids = array( (int) $matches[1] );
+	}
+
+	if ( null === $user_ids ) {
+		// Terms, options pages, etc. are edited through management screens only.
+		$allowed = true;
+	} else {
+		$user_ids = array_filter( $user_ids );
+		$allowed  = ! empty( $user_ids );
+		foreach ( $user_ids as $user_id ) {
+			if ( ! user_can( $user_id, 'unfiltered_html' ) ) {
+				$allowed = false;
+				break;
+			}
+		}
+	}
+
+	/**
+	 * Filters whether the ACF field value may be output without sanitization.
+	 *
+	 * @param bool       $allowed     Whether raw output is allowed.
+	 * @param int|string $acf_post_id ACF post ID.
+	 * @param string     $field_name  ACF field name.
+	 */
+	return (bool) apply_filters( 'next_acf_raw_form_allow_unfiltered_output', $allowed, $acf_post_id, $field_name );
+}
+
+/**
  * Display admin notice when ACF is not active
  */
 function next_acf_raw_form_acf_missing_notice() {
